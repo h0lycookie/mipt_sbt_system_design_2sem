@@ -39,6 +39,18 @@
 			<version>5.7.1</version>
 		</dependency>
 
+		<dependency>
+			<groupId>au.com.dius.pact.provider</groupId>
+			<artifactId>spring6</artifactId>
+			<version>4.6.17</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>au.com.dius.pact.provider</groupId>
+			<artifactId>junit5</artifactId>
+			<version>4.6.17</version>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
@@ -48,5 +60,18 @@
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
 		</plugins>
+
+		<plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.2.5</version>
+            <configuration>
+                <useSystemClassLoader>false</useSystemClassLoader>
+                <systemPropertyVariables>
+                    <pact.verifier.publishResults>true</pact.verifier.publishResults>
+                    <pact.provider.version>${project.version}</pact.provider.version>
+                </systemPropertyVariables>
+            </configuration>
+        </plugin>
 	</build>
 </project>

@@ -5,3 +5,33 @@ services:
     restart: unless-stopped
     ports:
       - "2181:2181"
+  
+  postgres:
+    image: postgres:17
+    container_name: pact-postgres
+    environment:
+      POSTGRES_USER: pact
+      POSTGRES_PASSWORD: pact
+      POSTGRES_DB: pact
+    ports:
+      - "5432:5432"
+    volumes:
+      - pact-postgres-data:/var/lib/postgresql/data
+
+  pact-broker:
+    image: pactfoundation/pact-broker:latest
+    container_name: pact-broker
+    ports:
+      - "9292:9292"
+    depends_on:
+      - postgres
+    environment:
+      PACT_BROKER_DATABASE_USERNAME: pact
+      PACT_BROKER_DATABASE_PASSWORD: pact
+      PACT_BROKER_DATABASE_HOST: postgres
+      PACT_BROKER_DATABASE_NAME: pact
+      PACT_BROKER_PORT: "9292"
+      PACT_BROKER_LOG_LEVEL: INFO
+
+volumes:
+  pact-postgres-data:
