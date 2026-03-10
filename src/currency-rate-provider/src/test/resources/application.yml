@@ -1,0 +1,11 @@
+pactbroker:
+  host: localhost
+  port: 9292
+  scheme: http
+  tags:
+    - main
+    - test
+
+pact:
+  verifier:
+    publishResults: true
